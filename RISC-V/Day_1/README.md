@@ -203,7 +203,7 @@ Therefore, the output is:
 Sum = 15
 ```
 
-![C Program Output](output of sum1ton.png)
+![C Program Output](output_of_sum1ton.png)
 
 ## 7. RISC-V Cross Compilation
 
