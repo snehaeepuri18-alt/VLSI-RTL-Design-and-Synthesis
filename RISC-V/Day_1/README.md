@@ -1,294 +1,294 @@
 
-# RISC-V Training – Day 1
-## Introduction to RISC-V Instruction Set Architecture (ISA)
 
-## 1. Introduction
+# Day 1 – Introduction to RISC-V Architecture and Implementation
 
-RISC-V (Reduced Instruction Set Computer – Five) is an open-standard Instruction Set Architecture (ISA) based on the Reduced Instruction Set Computer (RISC) design philosophy.
+## 1. Introduction to RISC-V
 
-An Instruction Set Architecture defines the set of instructions that a processor can understand and execute. It acts as an interface between software and hardware.
+RISC-V is an open-standard Instruction Set Architecture (ISA) based on Reduced Instruction Set Computer (RISC) principles. It defines the set of instructions that a processor can understand and execute.
 
-RISC-V provides a flexible architecture that can be used in processor design, embedded systems and hardware development.
+RISC-V was developed to provide a simple, modular, and extensible instruction set architecture that can be used in different types of computing systems, ranging from embedded devices to high-performance processors.
 
-## 2. Understanding Computer Architecture
+Unlike proprietary architectures, RISC-V is open and allows researchers, students, and hardware designers to study, modify, and implement processor designs.
 
-A computer system can be understood through three major layers:
+### Key Features of RISC-V
 
-### 2.1 Application Software
+- **Open Standard:** RISC-V is freely available for implementation and development.
+- **Modular Architecture:** It consists of a base instruction set and optional extensions.
+- **Simple Instruction Set:** It follows RISC principles to simplify processor design.
+- **Extensibility:** Additional instruction extensions can be incorporated according to application requirements.
+- **Multiple Implementations:** It supports different processor designs and applications.
+- **VLSI Applications:** It can be used for processor design, RTL development, synthesis, and physical implementation.
 
-Application software consists of programs designed to perform specific tasks for users.
+## 2. Understanding Software and Hardware Architecture
 
-Examples:
-- Web browsers
-- Microsoft Word
-- Microsoft Excel
-- Other user applications
+A computer system consists of two major components: software and hardware. Both components work together to execute a program.
 
-### 2.2 System Software
+### Software
 
-System software acts as an interface between application software and computer hardware.
+Software refers to the programs and instructions that control the operation of a computer system.
 
-It includes:
+The software development flow generally includes:
 
-- Operating System (OS)
-- Compiler
-- Assembler
+- **Application Program:** The program written by the user, usually in a high-level language such as C.
+- **Compiler:** Converts the high-level program into instructions suitable for the target architecture.
+- **Assembler:** Converts assembly instructions into machine code.
+- **Linker:** Combines object files and libraries to generate an executable program.
 
-**Functions of an Operating System:**
-- Handles input and output operations.
-- Allocates and manages memory.
-- Provides low-level system functions.
-- Manages hardware resources.
+### Hardware
 
-### 2.3 Hardware
+Hardware refers to the physical components of a computer system.
 
-Hardware refers to the physical components of a computer system, such as the processor, memory and other electronic components.
+The major hardware components include:
+
+- **Processor:** Executes instructions.
+- **Registers:** Store temporary data and intermediate results.
+- **Memory:** Stores program instructions and data.
+- **Input/Output Devices:** Enable communication between the computer and external devices.
 
 ### Software-Hardware Interaction
 
-Application programs are translated into machine instructions using system software. These instructions are then executed by the processor.
+The software communicates with the hardware through machine instructions. The processor fetches instructions from memory, decodes them, and executes the required operations.
 
-![Software and Hardware Architecture](06_software_hardware_architecture_screenshot.jpg)
+The general execution flow is:
 
-## 3. Program Execution Flow
+1. The programmer writes a program in a high-level language.
+2. The compiler translates the program into target instructions.
+3. The assembler and linker generate an executable file.
+4. The processor fetches instructions from memory.
+5. The instructions are decoded and executed.
+6. The results are stored in registers or memory.
 
-A program written in a high-level language such as C or C++ cannot be directly understood by the processor. It must be translated into machine instructions.
+![Software and Hardware Architecture](riscv-2.png)
 
-The conversion process involves the following stages:
+## 3. RISC-V Instruction Set Architecture
 
-1. **C Program:** The programmer writes the application using a high-level programming language.
-2. **Compiler:** The compiler translates the source code into assembly language or another intermediate representation.
-3. **Assembler:** The assembler converts assembly instructions into machine code.
-4. **Machine Language:** The output consists of binary instructions that the processor can understand.
-5. **Hardware Execution:** The processor fetches, decodes and executes the instructions.
+An Instruction Set Architecture defines the instructions, registers, data types, and operations supported by a processor.
 
-**Execution Flow:**
+RISC-V follows a modular approach in which a base instruction set can be extended with additional instruction sets.
 
-C Program → Compiler → Assembly Language → Assembler → Machine Code → Processor
+### Important RISC-V Extensions
 
-### Role of ISA
+| Extension | Description |
+|---|---|
+| RV64I | 64-bit base integer instruction set |
+| RV64M | Integer multiplication and division instructions |
+| RV64F | Single-precision floating-point instructions |
+| RV64D | Double-precision floating-point instructions |
 
-The ISA defines the instructions supported by the processor and provides the interface between the software and hardware.
+### Base Instruction Set
 
-The same application logic may require different machine instructions depending on the target processor architecture, such as ARM or RISC-V.
+The RV64I base instruction set provides fundamental operations such as:
 
-## 4. RISC-V Instruction Set Architecture
-
-RISC-V consists of a base instruction set along with optional extensions.
-
-The training introduced the following instruction categories:
-
-### 4.1 RV64I – Base Integer Instruction Set
-
-RV64I is the 64-bit base integer instruction set.
-
-It supports:
-- Integer arithmetic operations.
+- Arithmetic operations.
 - Logical operations.
-- Load and store operations.
+- Data transfer instructions.
 - Branch instructions.
 - Jump instructions.
+- Memory access instructions.
 
-### 4.2 RV64M – Multiplication Extension
+### Pseudo-Instructions
 
-The M extension provides multiplication and division instructions.
+Pseudo-instructions are simplified assembly instructions provided by the assembler to make programming easier.
 
-Examples:
-- MUL – Multiplication.
-- DIV – Signed division.
-- DIVU – Unsigned division.
+They are not necessarily separate hardware instructions. Instead, the assembler translates them into one or more actual RISC-V instructions.
 
-### 4.3 RV64F – Single-Precision Floating-Point Extension
+Understanding the instruction set is important because it helps in understanding how high-level programs are converted into processor-executable instructions.
 
-This extension supports single-precision floating-point operations.
+## 4. Binary Representation and Data Types
 
-It is used for calculations involving floating-point numbers.
+Computers represent information using the binary number system, which consists of only two digits: 0 and 1.
 
-### 4.4 RV64D – Double-Precision Floating-Point Extension
+Each binary digit is called a bit. Multiple bits are grouped together to represent numbers, characters, and other types of data.
 
-This extension supports double-precision floating-point operations.
+### Common Data Sizes
 
-It provides higher precision for floating-point calculations.
+| Data Type | Size |
+|---|---:|
+| Bit | 1 bit |
+| Byte | 8 bits |
+| Halfword | 16 bits |
+| Word | 32 bits |
+| Doubleword | 64 bits |
 
-### 4.5 Pseudo Instructions
+In a 64-bit RISC-V architecture, general-purpose registers are 64 bits wide.
 
-Pseudo instructions are convenient assembly-language instructions that are translated by the assembler into actual RISC-V instructions.
+### Most Significant Bit (MSB)
 
-Examples:
-- `mv`
-- `li`
-- `ret`
+The Most Significant Bit is the leftmost bit in a binary representation. It has the highest positional value.
 
-## 5. Data Representation in RISC-V
+### Least Significant Bit (LSB)
 
-Computers represent information using binary digits, which have two possible values: 0 and 1.
+The Least Significant Bit is the rightmost bit in a binary representation. It has the lowest positional value.
 
-### 5.1 Data Sizes
+### Two's Complement Representation
 
-| Data Size | Representation |
-|---|---|
-| 8 bits | Byte |
-| 32 bits | Word |
-| 64 bits | Doubleword |
+Two's complement is commonly used to represent signed integers in digital systems.
 
-A 64-bit value consists of 64 binary digits.
+The negative representation of a binary number is obtained by:
 
-### 5.2 Most Significant Bit and Least Significant Bit
+1. Inverting all the bits.
+2. Adding 1 to the resulting binary number.
 
-- **MSB (Most Significant Bit):** The bit with the highest positional value.
-- **LSB (Least Significant Bit):** The bit with the lowest positional value.
+This representation allows processors to perform signed addition and subtraction using common arithmetic hardware.
 
-### 5.3 Integer Representation
+![Binary Representation](riscv-3.png)
 
-For a 64-bit unsigned integer, the representable range is:
+## 5. Application Binary Interface (ABI)
 
-0 to (2^64 - 1)
+The Application Binary Interface (ABI) defines the rules that allow compiled programs and different software components to interact with one another.
 
-Signed integers commonly use two's complement representation.
+It specifies how data is exchanged between functions and how processor resources are used.
 
-In two's complement representation:
-- Positive numbers have a sign bit of 0.
-- Negative numbers have a sign bit of 1.
+### Main Components of ABI
 
-### 5.4 Arithmetic Operations
+- **Register Usage:** Defines the purpose and usage of processor registers.
+- **Calling Convention:** Specifies how functions are called.
+- **Argument Passing:** Defines how function arguments are passed.
+- **Return Values:** Specifies how function results are returned.
+- **Stack Management:** Defines how the stack is used during function execution.
+- **Data Representation:** Specifies the layout and representation of data.
 
-The training covered the basic arithmetic operation categories:
+### Importance of ABI
 
-**Integer Operations**
-- Integer addition.
-- Integer multiplication.
-- Integer division.
+The ABI ensures compatibility between compiled programs, libraries, and the target processor architecture.
 
-**Floating-Point Operations**
-- Floating-point addition.
-- Floating-point multiplication.
-- Floating-point division.
+For example, the `lp64` ABI used in a typical RV64 Linux-style environment specifies 64-bit long integers and pointers, with 32-bit integers.
 
-![Binary Data Representation](07_data_representation_screenshot.jpg)
+## 6. C Program – Sum of First N Natural Numbers
 
-## 6. Application Binary Interface (ABI)
+A C program was used to calculate the sum of the first N natural numbers.
 
-The Application Binary Interface (ABI) defines the conventions used by compiled programs to interact with each other and with the execution environment.
+This practical exercise helped understand how a high-level C program can be compiled for a RISC-V target architecture.
 
-It specifies:
-
-- Register usage.
-- Function calling conventions.
-- Function arguments and return values.
-- Memory organization.
-- Stack pointer usage.
-
-### Registers and Stack Pointer
-
-Registers are small, high-speed storage locations inside the processor used to hold data and intermediate results.
-
-The stack is a memory region used during function calls and local data storage.
-
-The stack pointer (SP) is a register that keeps track of the current stack position.
-
-The ABI ensures that different software components follow compatible conventions.
-
-## 7. Practical Implementation – Sum of Numbers
-
-A C program was written to calculate the sum of natural numbers from 1 to N.
-
-### 7.1 C Program
+### C Program
 
 ```c
 #include <stdio.h>
 
 int main()
 {
-    int i, sum = 0, n = 5;
+    int n = 5;
+    int sum = 0;
 
-    for (i = 1; i <= n; ++i)
+    for (int i = 1; i <= n; i++)
     {
-        sum += i;
+        sum = sum + i;
     }
 
-    printf("Sum of numbers from 1 to %d is %d", n, sum);
+    printf("Sum = %d\n", sum);
 
     return 0;
 }
 ```
 
-### 7.2 Explanation
+### Program Explanation
 
 - `#include <stdio.h>` includes the standard input/output library.
-- `sum = 0` initializes the sum variable.
-- `n = 5` specifies the upper limit.
+- `int n = 5;` initializes the number of natural numbers.
+- `int sum = 0;` initializes the sum variable.
 - The `for` loop iterates from 1 to 5.
-- `sum += i` adds each number to the accumulated sum.
-- `printf()` displays the final result.
+- In each iteration, the current value of `i` is added to `sum`.
+- `printf()` displays the calculated result.
+- `return 0;` indicates successful program termination.
 
-### 7.3 Expected Output
+### Expected Output
+
+For `n = 5`:
+
+1 + 2 + 3 + 4 + 5 = 15
+
+Therefore, the output is:
 
 ```text
-Sum of numbers from 1 to 5 is 15
+Sum = 15
 ```
 
-The program demonstrates a basic integer addition operation using a loop.
+![C Program Output](output of sum1ton.png)
 
-## 8. RISC-V Cross-Compilation
+## 7. RISC-V Cross Compilation
 
-A cross-compiler is a compiler that runs on one system but generates executable code for a different target architecture.
+Cross compilation is the process of compiling a program on one computer system to generate executable code for a different target architecture.
 
-In this training, the RISC-V GCC cross-compiler was used to compile the C program for a RISC-V target.
+In this session, the RISC-V GCC cross-compiler was used to compile the C program for a RISC-V target.
 
-### 8.1 Target Architecture
+### RISC-V Cross-Compiler
 
-The compilation used the following architecture options:
+The compiler used was:
 
-- Architecture: RV64I
-- ABI: LP64
+`riscv64-unknown-elf-gcc`
 
-The `-march` option specifies the target instruction-set architecture.
+It is a GCC-based cross-compiler that generates code for the RISC-V architecture.
 
-The `-mabi` option specifies the application binary interface.
-
-### 8.2 Compilation Using -O1
-
-The `-O1` optimization option enables basic compiler optimizations.
-
-Example command:
+### Compilation Command Using -O1
 
 ```bash
-riscv64-unknown-elf-gcc -O1 -march=rv64i -mabi=lp64 -o sum1ton_O1.elf sum1ton.c
+riscv64-unknown-elf-gcc -march=rv64i -mabi=lp64 -O1 sum1ton.c -o sum1ton_O1.elf
 ```
 
-### 8.3 Compilation Using -Ofast
+### Explanation of Compiler Options
 
-The `-Ofast` option enables more aggressive optimizations than the standard optimization levels. It may also relax certain strict language-standard requirements.
+| Option | Description |
+|---|---|
+| `riscv64-unknown-elf-gcc` | RISC-V GCC cross-compiler |
+| `-march=rv64i` | Specifies the target instruction set architecture |
+| `-mabi=lp64` | Specifies the LP64 application binary interface |
+| `-O1` | Enables basic compiler optimizations |
+| `sum1ton.c` | Input C source file |
+| `-o` | Specifies the output file name |
+| `sum1ton_O1.elf` | Generated executable file |
 
-Example command:
+### Compilation Using -O1
+
+The `-O1` optimization level enables basic compiler optimizations to improve program performance and reduce unnecessary operations.
+
+It attempts to improve the generated code without applying the more aggressive optimizations used at higher optimization levels.
+
+The compiler generates a RISC-V executable file after successful compilation.
+
+![RISC-V Compiler O1 Output](main1.png)
+
+### Compilation Using -Ofast
+
+The `-Ofast` optimization level enables more aggressive optimizations than `-O1`.
+
+It enables optimizations that can go beyond strict standard language-compliance requirements, particularly for floating-point operations.
+
+The compilation command is:
 
 ```bash
-riscv64-unknown-elf-gcc -Ofast -march=rv64i -mabi=lp64 -o sum1ton_Ofast.elf sum1ton.c
+riscv64-unknown-elf-gcc -march=rv64i -mabi=lp64 -Ofast sum1ton.c -o sum1ton_Ofast.elf
 ```
 
-### 8.4 Comparison of Optimization Levels
+The generated executable file is:
 
-| Feature | -O1 | -Ofast |
-|---|---|---|
-| Optimization | Basic | Aggressive |
-| Main purpose | Improve performance | Apply more aggressive optimizations |
-| Code generation | Optimized | More aggressively optimized |
+`sum1ton_Ofast.elf`
 
-The generated instructions may differ depending on the optimization level and compiler implementation.
+![RISC-V Compiler Ofast Output](main2.png)
 
-## 9. Examining Assembly Instructions Using objdump
+### Comparison of Optimization Levels
 
-After compilation, the generated executable can be examined to understand how the C program is translated into RISC-V assembly instructions.
+| Optimization Level | Description |
+|---|---|
+| `-O1` | Performs basic optimizations to improve code efficiency. |
+| `-Ofast` | Enables more aggressive optimizations, including options that may relax strict standards compliance. |
 
-GNU `objdump` is a utility used to inspect object files and executable files.
+Both optimization levels help demonstrate how compiler settings can influence the generated machine code.
 
-### Command for -O1
+The actual differences in the generated code depend on the source program, target architecture, and compiler version.
+
+## 8. Inspecting Generated Machine Code Using Objdump
+
+After compilation, the generated executable can be inspected to understand the machine instructions produced by the compiler.
+
+GNU Objdump is a utility used to examine executable and object files.
+
+### Command for -O1 Executable
 
 ```bash
 riscv64-unknown-elf-objdump -d sum1ton_O1.elf
 ```
 
-### Command for -Ofast
+### Command for -Ofast Executable
 
 ```bash
 riscv64-unknown-elf-objdump -d sum1ton_Ofast.elf
@@ -296,94 +296,127 @@ riscv64-unknown-elf-objdump -d sum1ton_Ofast.elf
 
 The `-d` option disassembles executable sections and displays the corresponding assembly instructions.
 
-This practical exercise helps understand the relationship between high-level C statements and low-level processor instructions.
+This helps in understanding how high-level C statements are translated into RISC-V instructions.
 
-## 10. Execution Using Spike Simulator
+## 9. RISC-V Program Execution Using Spike
 
-Spike is a RISC-V instruction set simulator used to execute RISC-V programs in a simulated environment.
+Spike is an instruction set simulator for RISC-V. It allows developers to execute and test RISC-V programs in a simulated environment.
 
-Example command:
+It helps understand processor instruction execution without requiring a physical RISC-V processor.
+
+### Execution Command
+
+For a compatible executable and Spike environment, the program can be executed using:
 
 ```bash
 spike pk sum1ton_O1.elf
 ```
 
 Here:
-- `spike` starts the RISC-V simulator.
-- `pk` refers to the proxy kernel.
-- `sum1ton_O1.elf` is the compiled executable.
 
-The expected program output is:
+- `spike` starts the RISC-V instruction set simulator.
+- `pk` refers to the proxy kernel used in supported simulation setups.
+- `sum1ton_O1.elf` is the executable being run.
 
-```text
-Sum of numbers from 1 to 5 is 15
-```
+The execution environment must support the target architecture and ABI used during compilation.
 
-The same approach can be used to test another compatible compiled executable.
+## 10. RISC-V Hardware Implementation
 
-## 11. RISC-V Processor Hardware Implementation
+In addition to software compilation and simulation, the session introduced the hardware implementation of a RISC-V processor.
 
-The training also introduced the relationship between the RISC-V architecture and its hardware implementation.
+Processor implementation involves converting a hardware design description into a physical layout that can be used for chip fabrication.
 
-The general hardware implementation flow consists of:
+### General Hardware Implementation Flow
 
-1. **Instruction Set Architecture (ISA):** Defines the instructions supported by the processor.
-2. **RTL Design:** Describes the digital hardware using a Hardware Description Language.
-3. **RTL Synthesis:** Converts the RTL description into a gate-level netlist.
-4. **Gate-Level Netlist:** Represents the synthesized digital circuit using logic cells.
-5. **Physical Design:** Implements the circuit using placement and routing.
-6. **Final Layout:** Represents the physical implementation of the chip.
+**1. RTL Design**
 
-### PICORV32 Processor
+Register Transfer Level (RTL) describes the functionality and behavior of digital hardware using a hardware description language such as Verilog or VHDL.
 
-PICORV32 was introduced as an example of a RISC-V processor core.
+**2. Synthesis**
 
-The training material illustrated:
-- RISC-V architecture.
-- RTL implementation.
-- Synthesized netlist.
-- Physical design layout using Qflow.
+Synthesis converts the RTL description into a gate-level netlist using logic gates and standard cells.
 
-![RISC-V RTL and Physical Design Illustration](05_riscv_compilation_and_layout_screenshot.jpg)
+**3. Netlist Generation**
 
-## 12. Tools and Technologies Covered
+The netlist represents the logical connections between the cells in the synthesized design.
+
+**4. Physical Design**
+
+Physical design involves preparing the synthesized netlist for implementation. The major stages include:
+
+- Floorplanning.
+- Power planning.
+- Placement.
+- Clock Tree Synthesis (CTS).
+- Routing.
+
+**5. Layout Generation**
+
+The final physical layout represents the geometrical arrangement and interconnections of the design.
+
+### PICORV32 RISC-V Processor
+
+PICORV32 is an open-source RISC-V processor core that can be used to study processor architecture and hardware implementation.
+
+Studying its RTL and implementation flow provides an introduction to how a RISC-V processor can progress from a logical hardware description towards physical layout generation.
+
+![RISC-V Implementation and Layout](riscv-1.png)
+
+## 11. Tools and Technologies Used
 
 | Tool / Technology | Purpose |
 |---|---|
-| RISC-V ISA | Defines processor instructions |
-| C Programming | Writing application programs |
-| RISC-V GCC | Cross-compilation |
-| Assembly Language | Understanding processor instructions |
-| GNU objdump | Disassembling compiled programs |
+| RISC-V GCC | Cross-compilation of C programs |
 | Spike | RISC-V instruction set simulation |
-| PICORV32 | Example RISC-V processor core |
-| RTL | Hardware description |
-| Qflow | Digital physical design flow |
+| GNU Objdump | Disassembly of executable files |
+| PICORV32 | Open-source RISC-V processor core |
+| RTL | Hardware design description |
+| Synthesis Tools | Conversion of RTL into a gate-level netlist |
+| Qflow | Open-source digital design and physical implementation flow |
+
+## 12. Practical Work Performed
+
+The following activities were covered during the Day 1 training session:
+
+1. Studied the fundamentals and features of the RISC-V Instruction Set Architecture.
+2. Understood the interaction between software and hardware.
+3. Learned about RISC-V instruction extensions.
+4. Studied binary representation, data sizes, MSB, and LSB.
+5. Understood the role of the Application Binary Interface.
+6. Wrote a C program to calculate the sum of the first N natural numbers.
+7. Used the RISC-V GCC cross-compiler to compile the program.
+8. Explored different compiler optimization levels, including `-O1` and `-Ofast`.
+9. Studied the generated executable and assembly instructions using GNU Objdump.
+10. Learned about RISC-V program execution using the Spike simulator.
+11. Explored the basic hardware implementation flow of a RISC-V processor.
 
 ## 13. Learning Outcomes
 
-After completing Day 1, the following concepts were covered:
+After completing Day 1, I gained an understanding of the following concepts:
 
-1. Understanding the fundamentals of RISC-V Instruction Set Architecture.
-2. Understanding the relationship between application software, system software and hardware.
-3. Learning the program compilation and execution flow.
-4. Understanding RV64I, RV64M, RV64F and RV64D extensions.
-5. Understanding pseudo instructions.
-6. Learning binary data representation, including byte, word and doubleword.
-7. Understanding MSB, LSB and two's complement representation.
-8. Understanding ABI, registers and stack pointer.
-9. Writing a C program to calculate the sum of numbers from 1 to N.
-10. Compiling a C program using the RISC-V GCC cross-compiler.
-11. Comparing compiler optimization options such as -O1 and -Ofast.
-12. Examining generated assembly instructions using objdump.
-13. Understanding the basic RISC-V hardware implementation flow.
+- Fundamentals of RISC-V architecture and its modular instruction set.
+- Differences between software and hardware components.
+- Binary data representation in digital systems.
+- The significance of MSB, LSB, and two's complement representation.
+- The purpose of the Application Binary Interface.
+- Compilation of C programs for a RISC-V target architecture.
+- The role of cross-compilers in processor development.
+- The effect of compiler optimization levels on generated code.
+- Inspection of machine instructions using GNU Objdump.
+- Execution of RISC-V programs using the Spike simulator.
+- The basic stages involved in RTL synthesis and physical implementation.
 
-## Conclusion
+## 14. Conclusion
 
-Day 1 introduced the fundamentals of RISC-V architecture, instruction sets, data representation and software-hardware interaction.
+Day 1 provided a foundation in RISC-V architecture, instruction sets, binary representation, and software-hardware interaction.
 
-The practical implementation of a C program demonstrated the process of cross-compilation, compiler optimization and assembly-code inspection.
+The practical exercises involving C programming and RISC-V cross-compilation helped demonstrate how high-level programs are translated into machine instructions for a target processor architecture.
 
-The session also provided an introduction to RISC-V processor hardware implementation through RTL design, synthesis and physical design concepts.
+Exploring different compiler optimization levels, examining generated executable files, and understanding instruction set simulation provided further insight into the software execution flow.
 
-These topics establish the foundation for further exploration of RISC-V architecture and processor design.
+The introduction to PICORV32 and the hardware implementation process also established a foundation for understanding how processor designs progress from RTL descriptions through synthesis and physical design.
+
+---
+
+**End of Day 1 – RISC-V Training**
+
