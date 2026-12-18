@@ -65,7 +65,7 @@ The ABI defines binary-level conventions used by compiled programs and system co
 
 The Instruction Set Architecture defines the instructions supported by the processor, while the hardware executes those instructions.
 
-![ABI and Software Hardware Interface](day2_01_abi_interface.png)
+![ABI and Software Hardware Interface](riscv-4.png)
 
 ## 3. RISC-V Register Organization
 
@@ -100,7 +100,7 @@ The 32 integer registers are identified using the names `x0` to `x31`.
 
 Each register has a specific role or convention in the RISC-V architecture.
 
-![RISC-V Register Organization](day2_02_register_organization.png)
+![RISC-V Register Organization](riscv-5.png)
 
 ## 4. ABI Register Names and Calling Convention
 
@@ -158,7 +158,7 @@ The stack pointer (`sp`) must also be restored to its original value when a func
 - `t0`–`t6`: Used as temporary registers.
 - `s0`–`s11`: Used for values that must be preserved across function calls.
 
-![RISC-V ABI Register Names and Usage](day2_03_abi_registers.png)
+![RISC-V ABI Register Names and Usage](riscv-6.png)
 
 ## 5. Data Representation and Memory Organization
 
@@ -388,7 +388,7 @@ It performs the required calculation using RISC-V registers and returns the fina
 
 The assembly function uses the ABI register convention to receive arguments and return the result.
 
-![RISC-V Assembly Implementation – load.s](day2_04_load_assembly.png)
+![RISC-V Assembly Implementation – load.s](load.s_riscv.png)
 
 ### 8.5 Main Program After RISC-V Compilation
 
@@ -396,7 +396,7 @@ The main C program was compiled using the RISC-V compiler to generate target exe
 
 This step helps understand how the C program is translated into RISC-V instructions and how the external assembly function is integrated during linking.
 
-![RISC-V Compiled Main Program](day2_05_compiled_main.png)
+![RISC-V Compiled Main Program](main21.png)
 
 ## 9. C Algorithm and Assembly Program Flow
 
@@ -439,27 +439,28 @@ The C program initializes the input values and calls `load()`. The assembly func
 
 **Step 14:** Stop.
 
+
 ### 9.2 Flowchart
 
-The following flowchart represents the overall program logic, including the C function call and the assembly calculation.
+The following flowchart represents the execution of the C program and the assembly function used to calculate the sum of natural numbers.
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Initialize result = 0]
-    B --> C[Initialize count = 9]
-    C --> D[Call load 0, count + 1]
-    D --> E[Pass arguments through a0 and a1]
-    E --> F[Initialize sum = 0 and counter = 0]
-    F --> G[Add counter to sum]
-    G --> H[Increment counter]
-    H --> I{Counter less than 10?}
-    I -->|Yes| G
-    I -->|No| J[Place sum in a0]
-    J --> K[Return to C program]
-    K --> L[Store returned value in result]
-    L --> M[Display sum using printf]
-    M --> N([Stop])
+    A([START]) --> B[Initialize result = 0]
+    B --> C[Set count = 9]
+    C --> D[/Call load 0, count + 1/]
+    D --> E[Pass arguments a0 = 0, a1 = 10]
+    E --> F[Initialize sum = 0, i = 0]
+    F --> G[sum = sum + i]
+    G --> H[i = i + 1]
+    H --> I{i < 10?}
+    I -->|YES| G
+    I -->|NO| J[Return sum through a0]
+    J --> K[Store returned value in result]
+    K --> L[/Print result/]
+    L --> M([STOP])
 ```
+
 
 ### 9.3 Expected Calculation
 
