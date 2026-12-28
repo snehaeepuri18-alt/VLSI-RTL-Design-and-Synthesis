@@ -45,7 +45,7 @@ To understand the basic syntax of TL-Verilog and implement a NOT gate using a si
 
 ### Simulation Screenshot
 
-![Logic Gates](Screenshot (128).png)
+![Logic Gates](Screenshot(128).png)
 
 ---
 
@@ -73,7 +73,7 @@ To implement binary addition using TL-Verilog and observe the addition of two in
 
 ### Simulation Screenshot
 
-![Binary Addition](Screenshot (.png)
+![Binary Addition](Screenshot(130).png)
 
 ---
 
@@ -123,7 +123,7 @@ To implement and understand different combinational logic circuits, including ha
 
 ### Simulation Screenshot
 
-<!-- Insert Experiment 3 screenshot here -->
+![Combinational Logic Circuits](Screenshot(140).png)
 
 ---
 
@@ -162,7 +162,7 @@ To understand sequential logic and pipelining concepts in TL-Verilog using previ
 
 ### Simulation Screenshot
 
-<!-- Insert Experiment 4 screenshot here -->
+![Sequential Circuits and Pipelining](Screenshot(133).png)
 
 ---
 ---
