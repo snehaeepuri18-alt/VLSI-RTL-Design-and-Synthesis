@@ -45,7 +45,7 @@ To understand the basic syntax of TL-Verilog and implement a NOT gate using a si
 
 ### Simulation Screenshot
 
-<!-- Insert Experiment 1 screenshot here -->
+![Logic Gates](Screenshot (128).png)
 
 ---
 
@@ -73,7 +73,7 @@ To implement binary addition using TL-Verilog and observe the addition of two in
 
 ### Simulation Screenshot
 
-<!-- Insert Experiment 2 screenshot here -->
+![Binary Addition](Screenshot (.png)
 
 ---
 
@@ -165,6 +165,43 @@ To understand sequential logic and pipelining concepts in TL-Verilog using previ
 <!-- Insert Experiment 4 screenshot here -->
 
 ---
+---
+
+## Experiment 5: Pipelined Binary Addition
+
+### Objective
+
+To understand pipelining in TL-Verilog by implementing binary addition using multiple pipeline stages and observing the results with and without a valid signal.
+
+### TL-Verilog Code
+
+```verilog
+|stage1
+   @1
+      $a[7:0] = 1;
+      $b[7:0] = 2;
+
+   @2
+      $sum[8:0] = $a + $b;
+
+|pipe
+   @1
+      $a[7:0] = 1;
+      $b[7:0] = 2;
+      $valid = 1;
+
+   ?$valid
+      @2
+         $sum[8:0] = $a + $b;
+
+// Assert these to end simulation.
+*passed = *cyc_cnt > 40;
+*failed = 1'b0;
+```
+
+### Simulation Screenshot
+
+![Pipelined Binary Addition](Screenshot(135).png)
 
 ## Conclusion
 
