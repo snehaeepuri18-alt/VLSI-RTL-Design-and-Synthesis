@@ -6,10 +6,10 @@ This repository contains my practice programs implemented using **TL-Verilog (Tr
 
 ---
 
-## Experiment 1: Basic Logic Gates – NOT Gate
+## Experiment 1: Basic Logic Gates 
 
 ### Objective
-To understand the basic syntax of TL-Verilog and implement a NOT gate using a simple inverter circuit.
+To understand the basic syntax of TL-Verilog and implement logic gates.
 
 ### TL-Verilog Code
 
@@ -319,7 +319,7 @@ Therefore, the expected output is **434**.
 
 The following screenshot shows the TL-Verilog implementation and simulation result in Makerchip.
 
-![Assignment 1 - Student-ID-Based Pipelined Arithmetic](images/assignment-1.png)
+![Assignment 1 - Student-ID-Based Pipelined Arithmetic](Screenshot(141).png)
 
 ## 8. Conclusion
 
