@@ -203,6 +203,128 @@ To understand pipelining in TL-Verilog by implementing binary addition using mul
 
 ![Pipelined Binary Addition](Screenshot(135).png)
 
+# Assignment 1: Student-ID-Based Pipelined Arithmetic Using TL-Verilog
+
+## Objective
+
+To design and simulate a personalized pipelined arithmetic circuit using TL-Verilog (Makerchip), based on the rules determined by the student ID.
+
+## 1. Student ID and Operand Calculation
+
+**Student ID: 10431**
+
+The five-digit student ID determines the operands, arithmetic operation, pipeline depth, and valid-control condition.
+
+| Parameter | Calculation | Value |
+|---|---|---|
+| A | First two digits | 10 |
+| B | Middle digit | 4 |
+| C | Last two digits | 31 |
+| D | Sum of all digits | 9 |
+
+Therefore:
+
+- A = 10
+- B = 4
+- C = 31
+- D = 9
+
+## 2. Arithmetic Operation
+
+The last digit of the student ID is 1.
+
+According to the assignment rules, digits 0 and 1 correspond to:
+
+**Y = (A + B) × C**
+
+Substituting the values:
+
+Y = (10 + 4) × 31
+
+Y = 14 × 31
+
+**Y = 434**
+
+## 3. Pipeline Depth
+
+The second-last digit of the student ID is 3.
+
+According to the assignment rules, digits 3, 4, and 5 correspond to a three-stage pipeline.
+
+Therefore, the design uses **3 pipeline stages**.
+
+| Stage | Operation |
+|---|---|
+| Stage 1 | Load input operands A, B, and C |
+| Stage 2 | Calculate A + B |
+| Stage 3 | Multiply the sum by C and produce Y |
+
+## 4. Valid-Control Condition
+
+The first digit of the student ID is 1.
+
+According to the assignment rules, digits 0, 1, and 2 correspond to accepting inputs every clock cycle.
+
+Therefore, the design accepts a new input every clock cycle, and the valid signal must propagate through all three pipeline stages.
+
+## 5. TL-Verilog Implementation
+
+```verilog
+\m5_TLV_version 1d: tl-x.org
+\m5
+
+\SV
+   m5_makerchip_module
+\TLV
+
+|pipe
+   @1
+      $a[7:0] = 8'd10;
+      $b[7:0] = 8'd4;
+      $c[7:0] = 8'd31;
+      $valid1 = 1'b1;
+
+   @2
+      $sum[8:0] = $a + $b;
+      $valid2 = $valid1;
+
+   @3
+      $y[13:0] = $sum * $c;
+      $valid_out = $valid2;
+
+*passed = *cyc_cnt > 40;
+*failed = 1'b0;
+
+\SV
+   endmodule
+```
+
+## 6. Expected Output Calculation
+
+The assigned arithmetic operation is:
+
+Y = (A + B) × C
+
+Substituting the operand values:
+
+Y = (10 + 4) × 31
+
+Y = 14 × 31
+
+**Y = 434**
+
+Therefore, the expected output is **434**.
+
+## 7. Simulation Screenshot
+
+The following screenshot shows the TL-Verilog implementation and simulation result in Makerchip.
+
+![Assignment 1 - Student-ID-Based Pipelined Arithmetic](images/assignment-1.png)
+
+## 8. Conclusion
+
+The student-ID-based pipelined arithmetic circuit was designed using TL-Verilog. The design uses three pipeline stages to perform addition followed by multiplication. The valid-control condition allows new inputs to be accepted every clock cycle. The expected arithmetic output is 434.
+
 ## Conclusion
 
 Through these experiments, I gained practical experience with TL-Verilog and Makerchip. I explored basic logic operations, binary addition, combinational circuits, sequential logic, and pipelining concepts.
